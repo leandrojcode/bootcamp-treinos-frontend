@@ -30,7 +30,7 @@ const HomePage = async () => {
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background pb-24 shadow-2xl">
       <header className="relative flex h-72 w-full flex-col justify-between overflow-hidden rounded-b-[2rem] bg-foreground p-6 text-background">
       <Image
-  src="/home.jpg"
+  src="/home-bg.jpg"
   alt="Banner de treino"
   fill
   priority
