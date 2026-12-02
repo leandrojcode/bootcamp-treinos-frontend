@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Dumbbell } from "lucide-react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import dayjs from "dayjs";
@@ -27,7 +28,7 @@ const HomePage = async () => {
   const firstName = session.user.name.split(" ")[0];
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-background pb-24 shadow-2xl">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background pb-24 shadow-2xl">
       <header className="relative flex h-72 w-full flex-col justify-between overflow-hidden rounded-b-[2rem] bg-foreground p-6 text-background">
       <Image
   src="/home-bg.jpg"
@@ -39,9 +40,9 @@ const HomePage = async () => {
         <div className="absolute inset-0 bg-linear-to-t from-foreground/95 via-foreground/30 to-foreground/60" />
 
         <div className="relative z-10">
-          <span className="font-heading text-2xl font-black italic tracking-tight uppercase">
-            TRAIN<span className="text-primary">.AI</span>
-          </span>
+        <span className="font-heading text-2xl font-black italic tracking-tight uppercase">
+  TRAIN<span className="text-primary brightness-125">.AI</span>
+</span>
         </div>
 
         <div className="relative z-10 flex items-end justify-between">
@@ -107,15 +108,19 @@ const HomePage = async () => {
               coverImageUrl={homeData.todayWorkoutDay.coverImageUrl}
             />
           ) : (
-            <div className="flex h-40 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/40 p-6 text-center">
+            <div className="flex h-44 flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-muted/40 p-6 text-center">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Dumbbell className="h-5 w-5" />
+              </div>
               <p className="font-heading text-base font-semibold">
                 Dia de descanso
               </p>
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="mt-1 max-w-xs text-xs text-muted-foreground">
                 Nenhum treino programado para hoje. Aproveite para recuperar!
               </p>
             </div>
           )}
+
         </section>
       </main>
 

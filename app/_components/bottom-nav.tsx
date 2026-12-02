@@ -19,11 +19,11 @@ export const BottomNav = () => {
       </button>
 
       <button
-        type="button"
-        className="flex h-13 w-13 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-md transition-transform active:scale-95"
-      >
-        <Sparkles className="h-6 w-6" />
-      </button>
+  type="button"
+  className="flex h-13 w-13 items-center justify-center rounded-full bg-primary text-background shadow-lg shadow-primary/30 transition-transform active:scale-95"
+>
+  <Sparkles className="h-6 w-6" />
+</button>
 
       <button
         type="button"

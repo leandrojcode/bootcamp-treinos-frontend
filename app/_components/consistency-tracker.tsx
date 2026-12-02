@@ -52,7 +52,7 @@ export const ConsistencyTracker = ({
 
       <div className="flex flex-col items-center justify-center rounded-2xl bg-accent px-4 py-3 text-accent-foreground">
         <div className="flex items-center gap-1 font-heading text-lg font-bold">
-          <Flame className="h-5 w-5 fill-primary text-primary" />
+        <Flame className="h-5 w-5 fill-chart-1 text-chart-1" />
           <span>{workoutStreak}</span>
         </div>
       </div>

@@ -19,7 +19,7 @@ const AuthPage = async () => {
   const currentYear = dayjs().year();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-md flex-col justify-between overflow-hidden bg-foreground text-background shadow-2xl">
+    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background pb-24 shadow-2xl">
       <div className="relative h-[55vh] w-full flex flex-col items-center pt-12">
         <Image
           src="/login-bg.jpg"
