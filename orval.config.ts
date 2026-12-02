@@ -16,13 +16,19 @@ export default defineConfig({
     input: {
       target: `${process.env.NEXT_PUBLIC_API_URL}/swagger.json`,
       filters: {
-        mode: "exclude",
-        tags: ["default"],
+        mode: "include",
+        tags: ["Workout Plan", "Home", "Stats", "User"],
       },
     },
   },
   fetch: {
-    input: `${process.env.NEXT_PUBLIC_API_URL}/swagger.json`,
+    input: {
+      target: `${process.env.NEXT_PUBLIC_API_URL}/swagger.json`,
+      filters: {
+        mode: "include",
+        tags: ["Workout Plan", "Home", "Stats", "User"],
+      },
+    },
     output: {
       target: "./app/_lib/api/fetch-generated/index.ts",
       client: "fetch",

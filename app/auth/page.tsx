@@ -12,7 +12,7 @@ const AuthPage = async () => {
     },
   });
 
-  if (session) {
+  if (session?.user) {
     redirect("/");
   }
 
@@ -52,3 +52,4 @@ const AuthPage = async () => {
 };
 
 export default AuthPage;
+
