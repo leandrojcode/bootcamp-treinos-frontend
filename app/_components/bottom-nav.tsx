@@ -13,7 +13,7 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
   const todayWorkoutDay =
     response.status === 200 ? response.data.todayWorkoutDay : null;
 
-    const calendarHref = todayWorkoutDay
+  const calendarHref = todayWorkoutDay
     ? `/workout-plans/${todayWorkoutDay.workoutPlanId}`
     : "/";
 
@@ -48,8 +48,8 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
         <Sparkles className="h-6 w-6" />
       </button>
 
-      <button
-        type="button"
+      <Link
+        href="/stats"
         className={`flex flex-col items-center justify-center p-2 transition-colors ${
           activePage === "stats"
             ? "text-foreground"
@@ -57,7 +57,7 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
         }`}
       >
         <BarChart2 className="h-6 w-6" />
-      </button>
+      </Link>
 
       <button
         type="button"
