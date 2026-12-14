@@ -600,9 +600,10 @@ export const listWorkoutPlans = async (params?: ListWorkoutPlansParams, options?
 
 
 export const getListWorkoutPlansQueryKey = (params?: ListWorkoutPlansParams,) => {
-    return [
+    const queryKey = [
     `/workout-plans`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, ListWorkoutPlans401 | ListWorkoutPlans500>;
     }
 
 
@@ -621,7 +622,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWorkoutPlans>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listWorkoutPlans>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> }
 }
 
 export type ListWorkoutPlansQueryResult = NonNullable<Awaited<ReturnType<typeof listWorkoutPlans>>>
@@ -638,7 +639,7 @@ export function useListWorkoutPlans<TData = Awaited<ReturnType<typeof listWorkou
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> }
 /** @summary Get all workout plans with details */
 export function useListWorkoutPlans<TData = Awaited<ReturnType<typeof listWorkoutPlans>>, TError = ListWorkoutPlans401 | ListWorkoutPlans500>(
  params?: ListWorkoutPlansParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkoutPlans>>, TError, TData>> & Pick<
@@ -649,21 +650,21 @@ export function useListWorkoutPlans<TData = Awaited<ReturnType<typeof listWorkou
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> }
 /** @summary Get all workout plans with details */
 export function useListWorkoutPlans<TData = Awaited<ReturnType<typeof listWorkoutPlans>>, TError = ListWorkoutPlans401 | ListWorkoutPlans500>(
  params?: ListWorkoutPlansParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkoutPlans>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> }
 /** @summary Get all workout plans with details */
 export function useListWorkoutPlans<TData = Awaited<ReturnType<typeof listWorkoutPlans>>, TError = ListWorkoutPlans401 | ListWorkoutPlans500>(
  params?: ListWorkoutPlansParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof listWorkoutPlans>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> } {
 
   const queryOptions = getListWorkoutPlansQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof listWorkoutPlans>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -843,9 +844,10 @@ export const getWorkoutPlan = async (id: string, options?: Parameters<typeof cus
 
 
 export const getGetWorkoutPlanQueryKey = (id: string,) => {
-    return [
+    const queryKey = [
     `/workout-plans/${id}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, GetWorkoutPlan401 | GetWorkoutPlan404 | GetWorkoutPlan500>;
     }
 
 
@@ -864,7 +866,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkoutPlan>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkoutPlan>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> }
 }
 
 export type GetWorkoutPlanQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkoutPlan>>>
@@ -881,7 +883,7 @@ export function useGetWorkoutPlan<TData = Awaited<ReturnType<typeof getWorkoutPl
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> }
 /** @summary Get workout plan details */
 export function useGetWorkoutPlan<TData = Awaited<ReturnType<typeof getWorkoutPlan>>, TError = GetWorkoutPlan401 | GetWorkoutPlan404 | GetWorkoutPlan500>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkoutPlan>>, TError, TData>> & Pick<
@@ -892,21 +894,21 @@ export function useGetWorkoutPlan<TData = Awaited<ReturnType<typeof getWorkoutPl
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> }
 /** @summary Get workout plan details */
 export function useGetWorkoutPlan<TData = Awaited<ReturnType<typeof getWorkoutPlan>>, TError = GetWorkoutPlan401 | GetWorkoutPlan404 | GetWorkoutPlan500>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkoutPlan>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> }
 /** @summary Get workout plan details */
 export function useGetWorkoutPlan<TData = Awaited<ReturnType<typeof getWorkoutPlan>>, TError = GetWorkoutPlan401 | GetWorkoutPlan404 | GetWorkoutPlan500>(
  id: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkoutPlan>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> } {
 
   const queryOptions = getGetWorkoutPlanQueryOptions(id,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutPlan>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -976,9 +978,10 @@ export const getWorkoutDayDetail = async (id: string,
 
 export const getGetWorkoutDayDetailQueryKey = (id: string,
     dayId: string,) => {
-    return [
+    const queryKey = [
     `/workout-plans/${id}/days/${dayId}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, GetWorkoutDayDetail401 | GetWorkoutDayDetail404 | GetWorkoutDayDetail500>;
     }
 
 
@@ -998,7 +1001,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && dayId !== null && dayId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined && dayId !== null && dayId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> }
 }
 
 export type GetWorkoutDayDetailQueryResult = NonNullable<Awaited<ReturnType<typeof getWorkoutDayDetail>>>
@@ -1016,7 +1019,7 @@ export function useGetWorkoutDayDetail<TData = Awaited<ReturnType<typeof getWork
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> }
 /** @summary Get workout day details with sessions */
 export function useGetWorkoutDayDetail<TData = Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError = GetWorkoutDayDetail401 | GetWorkoutDayDetail404 | GetWorkoutDayDetail500>(
  id: string,
@@ -1028,23 +1031,23 @@ export function useGetWorkoutDayDetail<TData = Awaited<ReturnType<typeof getWork
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> }
 /** @summary Get workout day details with sessions */
 export function useGetWorkoutDayDetail<TData = Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError = GetWorkoutDayDetail401 | GetWorkoutDayDetail404 | GetWorkoutDayDetail500>(
  id: string,
     dayId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> }
 /** @summary Get workout day details with sessions */
 export function useGetWorkoutDayDetail<TData = Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError = GetWorkoutDayDetail401 | GetWorkoutDayDetail404 | GetWorkoutDayDetail500>(
  id: string,
     dayId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> } {
 
   const queryOptions = getGetWorkoutDayDetailQueryOptions(id,dayId,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getWorkoutDayDetail>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1106,9 +1109,10 @@ export const getHomeData = async (date: string, options?: Parameters<typeof cust
 
 
 export const getGetHomeDataQueryKey = (date: string,) => {
-    return [
+    const queryKey = [
     `/home/${date}`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getHomeData>>, GetHomeData401 | GetHomeData500>;
     }
 
 
@@ -1127,7 +1131,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, enabled: date !== null && date !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getHomeData>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, enabled: date !== null && date !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getHomeData>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> }
 }
 
 export type GetHomeDataQueryResult = NonNullable<Awaited<ReturnType<typeof getHomeData>>>
@@ -1144,7 +1148,7 @@ export function useGetHomeData<TData = Awaited<ReturnType<typeof getHomeData>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> }
 /** @summary Get home dashboard data */
 export function useGetHomeData<TData = Awaited<ReturnType<typeof getHomeData>>, TError = GetHomeData401 | GetHomeData500>(
  date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHomeData>>, TError, TData>> & Pick<
@@ -1155,21 +1159,21 @@ export function useGetHomeData<TData = Awaited<ReturnType<typeof getHomeData>>, 
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> }
 /** @summary Get home dashboard data */
 export function useGetHomeData<TData = Awaited<ReturnType<typeof getHomeData>>, TError = GetHomeData401 | GetHomeData500>(
  date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHomeData>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> }
 /** @summary Get home dashboard data */
 export function useGetHomeData<TData = Awaited<ReturnType<typeof getHomeData>>, TError = GetHomeData401 | GetHomeData500>(
  date: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getHomeData>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> } {
 
   const queryOptions = getGetHomeDataQueryOptions(date,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getHomeData>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1238,9 +1242,10 @@ export const getStats = async (params: GetStatsParams, options?: Parameters<type
 
 
 export const getGetStatsQueryKey = (params?: GetStatsParams,) => {
-    return [
+    const queryKey = [
     `/stats/`, ...(params ? [params] : [])
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getStats>>, GetStats401 | GetStats500>;
     }
 
 
@@ -1259,7 +1264,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStats>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getStats>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> }
 }
 
 export type GetStatsQueryResult = NonNullable<Awaited<ReturnType<typeof getStats>>>
@@ -1276,7 +1281,7 @@ export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> }
 /** @summary Get dashboard stats data */
 export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError = GetStats401 | GetStats500>(
  params: GetStatsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStats>>, TError, TData>> & Pick<
@@ -1287,21 +1292,21 @@ export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> }
 /** @summary Get dashboard stats data */
 export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError = GetStats401 | GetStats500>(
  params: GetStatsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStats>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> }
 /** @summary Get dashboard stats data */
 export function useGetStats<TData = Awaited<ReturnType<typeof getStats>>, TError = GetStats401 | GetStats500>(
  params: GetStatsParams, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getStats>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> } {
 
   const queryOptions = getGetStatsQueryOptions(params,options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getStats>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }
@@ -1363,9 +1368,10 @@ export const getUserTrainData = async ( options?: Parameters<typeof customInstan
 
 
 export const getGetUserTrainDataQueryKey = () => {
-    return [
+    const queryKey = [
     `/me`
     ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getUserTrainData>>, GetUserTrainData401 | GetUserTrainData500>;
     }
 
 
@@ -1384,7 +1390,7 @@ const {query: queryOptions, request: requestOptions} = options ?? {};
 
 
 
-   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getUserTrainData>>, TError, TData> & { queryKey: DataTag<QueryKey, TData, TError> }
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getUserTrainData>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> }
 }
 
 export type GetUserTrainDataQueryResult = NonNullable<Awaited<ReturnType<typeof getUserTrainData>>>
@@ -1401,7 +1407,7 @@ export function useGetUserTrainData<TData = Awaited<ReturnType<typeof getUserTra
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> }
 /** @summary Get current user train data */
 export function useGetUserTrainData<TData = Awaited<ReturnType<typeof getUserTrainData>>, TError = GetUserTrainData401 | GetUserTrainData500>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUserTrainData>>, TError, TData>> & Pick<
@@ -1412,21 +1418,21 @@ export function useGetUserTrainData<TData = Awaited<ReturnType<typeof getUserTra
         > , 'initialData'
       >, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> }
 /** @summary Get current user train data */
 export function useGetUserTrainData<TData = Awaited<ReturnType<typeof getUserTrainData>>, TError = GetUserTrainData401 | GetUserTrainData500>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUserTrainData>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
-  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> }
 /** @summary Get current user train data */
 export function useGetUserTrainData<TData = Awaited<ReturnType<typeof getUserTrainData>>, TError = GetUserTrainData401 | GetUserTrainData500>(
   options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getUserTrainData>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient
- ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> } {
 
   const queryOptions = getGetUserTrainDataQueryOptions(options)
 
-  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> };
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getUserTrainData>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

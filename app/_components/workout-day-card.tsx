@@ -24,6 +24,8 @@ const WEEK_DAY_LABELS: Record<string, string> = {
 };
 
 export const WorkoutDayCard = ({
+  id,
+  workoutPlanId,
   name,
   weekDay,
   estimatedDurationInSeconds,
@@ -34,7 +36,7 @@ export const WorkoutDayCard = ({
   const weekDayLabel = WEEK_DAY_LABELS[weekDay] || weekDay;
 
   return (
-    <Link href="#" className="block">
+    <Link href={`/workout-plans/${workoutPlanId}/days/${id}`} className="block">
       <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-foreground text-background shadow-md transition-transform active:scale-[0.99]">
         <Image
           src={coverImageUrl || "/login-bg.jpg"}
