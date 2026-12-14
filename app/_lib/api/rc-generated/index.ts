@@ -227,6 +227,33 @@ export type StartWorkoutSession500 = {
   code: string;
 };
 
+export type UpdateWorkoutSessionBody = {
+  /** @pattern ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$ */
+  completedAt: string;
+};
+
+export type UpdateWorkoutSession200 = {
+  /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
+  id: string;
+  completedAt: string;
+  startedAt: string;
+};
+
+export type UpdateWorkoutSession401 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutSession404 = {
+  error: string;
+  code: string;
+};
+
+export type UpdateWorkoutSession500 = {
+  error: string;
+  code: string;
+};
+
 export type GetWorkoutPlan200WorkoutDaysItem = {
   /** @pattern ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$ */
   id: string;
@@ -786,6 +813,112 @@ export const useStartWorkoutSession = <TError = StartWorkoutSession400 | StartWo
         TContext
       > => {
       return useMutation(getStartWorkoutSessionMutationOptions(options), queryClient);
+    }
+
+export type updateWorkoutSessionResponse200 = {
+  data: UpdateWorkoutSession200
+  status: 200
+}
+
+export type updateWorkoutSessionResponse401 = {
+  data: UpdateWorkoutSession401
+  status: 401
+}
+
+export type updateWorkoutSessionResponse404 = {
+  data: UpdateWorkoutSession404
+  status: 404
+}
+
+export type updateWorkoutSessionResponse500 = {
+  data: UpdateWorkoutSession500
+  status: 500
+}
+
+export type updateWorkoutSessionResponseSuccess = (updateWorkoutSessionResponse200) & {
+  headers: Headers;
+};
+export type updateWorkoutSessionResponseError = (updateWorkoutSessionResponse401 | updateWorkoutSessionResponse404 | updateWorkoutSessionResponse500) & {
+  headers: Headers;
+};
+
+export type updateWorkoutSessionResponse = (updateWorkoutSessionResponseSuccess | updateWorkoutSessionResponseError)
+
+export const getUpdateWorkoutSessionUrl = (id: string,
+    dayId: string,
+    sessionId: string,) => {
+
+
+
+
+  return `/workout-plans/${id}/days/${dayId}/sessions/${sessionId}`
+}
+
+/**
+ * @summary Complete a workout session
+ */
+export const updateWorkoutSession = async (id: string,
+    dayId: string,
+    sessionId: string,
+    updateWorkoutSessionBody: UpdateWorkoutSessionBody, options?: Parameters<typeof customInstance>[1]): Promise<updateWorkoutSessionResponse> => {
+
+  return customInstance<updateWorkoutSessionResponse>(getUpdateWorkoutSessionUrl(id,dayId,sessionId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(updateWorkoutSessionBody)
+  }
+);}
+
+
+
+
+
+export const getUpdateWorkoutSessionMutationKey = () => ['updateWorkoutSession'] as const;
+
+export const getUpdateWorkoutSessionMutationOptions = <TError = UpdateWorkoutSession401 | UpdateWorkoutSession404 | UpdateWorkoutSession500,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWorkoutSession>>, TError,UpdateWorkoutSessionMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateWorkoutSession>>, TError,UpdateWorkoutSessionMutationVariables, TContext> => {
+
+const mutationKey = getUpdateWorkoutSessionMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateWorkoutSession>>, UpdateWorkoutSessionMutationVariables> = (props) => {
+          const {id,dayId,sessionId,data} = props ?? {};
+
+          return  updateWorkoutSession(id,dayId,sessionId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateWorkoutSessionMutationResult = NonNullable<Awaited<ReturnType<typeof updateWorkoutSession>>>
+    export type UpdateWorkoutSessionMutationBody = UpdateWorkoutSessionBody
+    export type UpdateWorkoutSessionMutationError = UpdateWorkoutSession401 | UpdateWorkoutSession404 | UpdateWorkoutSession500
+    export type UpdateWorkoutSessionMutationVariables = {id: string;dayId: string;sessionId: string;data: UpdateWorkoutSessionBody}
+
+    /** @summary Complete a workout session */
+export const useUpdateWorkoutSession = <TError = UpdateWorkoutSession401 | UpdateWorkoutSession404 | UpdateWorkoutSession500,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateWorkoutSession>>, TError,UpdateWorkoutSessionMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof updateWorkoutSession>>,
+        TError,
+        UpdateWorkoutSessionMutationVariables,
+        TContext
+      > => {
+      return useMutation(getUpdateWorkoutSessionMutationOptions(options), queryClient);
     }
 
 export type getWorkoutPlanResponse200 = {

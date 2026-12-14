@@ -13,8 +13,8 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
   const todayWorkoutDay =
     response.status === 200 ? response.data.todayWorkoutDay : null;
 
-  const calendarHref = todayWorkoutDay
-    ? `/workout-plans/${todayWorkoutDay.workoutPlanId}/days/${todayWorkoutDay.id}`
+    const calendarHref = todayWorkoutDay
+    ? `/workout-plans/${todayWorkoutDay.workoutPlanId}`
     : "/";
 
   return (

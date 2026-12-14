@@ -2,7 +2,10 @@
 
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { startWorkoutSessionAction } from "../_actions";
+import {
+  completeWorkoutSessionAction,
+  startWorkoutSessionAction,
+} from "../_actions";
 
 interface WorkoutSessionButtonProps {
   workoutPlanId: string;
@@ -25,6 +28,18 @@ export const WorkoutSessionButton = ({
     });
   };
 
+  const handleCompleteWorkout = () => {
+    if (!inProgressSessionId) return;
+
+    startTransition(async () => {
+      await completeWorkoutSessionAction(
+        workoutPlanId,
+        workoutDayId,
+        inProgressSessionId
+      );
+    });
+  };
+
   if (hasCompletedSession) {
     return (
       <Button
@@ -43,9 +58,11 @@ export const WorkoutSessionButton = ({
       <Button
         type="button"
         variant="outline"
+        disabled={isPending}
+        onClick={handleCompleteWorkout}
         className="h-12 w-full cursor-pointer rounded-full font-semibold"
       >
-        Marcar como concluído
+        {isPending ? "Concluindo..." : "Marcar como concluído"}
       </Button>
     );
   }
