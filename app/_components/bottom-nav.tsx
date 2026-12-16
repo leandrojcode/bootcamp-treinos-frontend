@@ -59,8 +59,8 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
         <BarChart2 className="h-6 w-6" />
       </Link>
 
-      <button
-        type="button"
+      <Link
+        href="/profile"
         className={`flex flex-col items-center justify-center p-2 transition-colors ${
           activePage === "profile"
             ? "text-foreground"
@@ -68,7 +68,7 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
         }`}
       >
         <User className="h-6 w-6" />
-      </button>
+      </Link>
     </nav>
   );
 };
