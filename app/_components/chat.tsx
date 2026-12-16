@@ -1,0 +1,263 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useChat } from "@ai-sdk/react";
+import { DefaultChatTransport } from "ai";
+import { useQueryState, parseAsBoolean, parseAsString } from "nuqs";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod";
+import { Streamdown } from "streamdown";
+import { ArrowUp, Sparkles, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+
+const chatFormSchema = z.object({
+  message: z.string().min(1),
+});
+
+type ChatFormValues = z.infer<typeof chatFormSchema>;
+
+interface ChatProps {
+  isOnboarding?: boolean;
+}
+
+const SUGGESTED_MESSAGES = [
+  "Monte meu plano de treino",
+  "Alterar plano de treino",
+  "Mudar objetivo",
+];
+
+export const Chat = ({ isOnboarding = false }: ChatProps) => {
+  const [chatOpen, setChatOpen] = useQueryState(
+    "chat_open",
+    parseAsBoolean.withDefault(false)
+  );
+  const [initialMessage, setInitialMessage] = useQueryState(
+    "chat_initial_message",
+    parseAsString
+  );
+
+  const initialSentRef = useRef(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  const { messages, sendMessage, status } = useChat({
+    transport: new DefaultChatTransport({
+      api: `${process.env.NEXT_PUBLIC_API_URL}/ai`,
+      credentials: "include",
+    }),
+  });
+
+  const form = useForm<ChatFormValues>({
+    resolver: zodResolver(chatFormSchema),
+    defaultValues: {
+      message: "",
+    },
+  });
+
+  const isLoading = status === "submitted" || status === "streaming";
+
+  useEffect(() => {
+    if (chatOpen && initialMessage && !initialSentRef.current) {
+      initialSentRef.current = true;
+      sendMessage({ text: initialMessage });
+      setInitialMessage(null);
+    }
+    if (!chatOpen) {
+      initialSentRef.current = false;
+    }
+  }, [chatOpen, initialMessage, sendMessage, setInitialMessage]);
+
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  const onSubmit = (values: ChatFormValues) => {
+    if (isLoading) return;
+    sendMessage({ text: values.message });
+    form.reset();
+  };
+
+  const handleQuickReply = (text: string) => {
+    if (isLoading) return;
+    sendMessage({ text });
+  };
+
+  if (!isOnboarding && !chatOpen) {
+    return null;
+  }
+
+  return (
+    <div
+      className={
+        isOnboarding
+          ? "flex flex-1 flex-col bg-background"
+          : "fixed inset-0 z-50 mx-auto flex max-w-md flex-col justify-end bg-foreground/60 backdrop-blur-xs"
+      }
+    >
+      <div
+        className={
+          isOnboarding
+            ? "flex flex-1 flex-col justify-between bg-background"
+            : "flex h-[82dvh] w-full flex-col justify-between rounded-t-[2rem] bg-background shadow-2xl"
+        }
+      >
+        <div className="flex items-center justify-between border-b border-border px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="font-heading text-base font-bold tracking-tight">
+                Coach AI
+              </h2>
+              <div className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <span className="text-xs font-medium text-primary">Online</span>
+              </div>
+            </div>
+          </div>
+
+          {!isOnboarding && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={() => setChatOpen(false)}
+              className="cursor-pointer rounded-full"
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          )}
+        </div>
+
+        <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+          {isOnboarding ? (
+            <>
+              <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm text-foreground">
+                Bem-vindo ao TRAIN.AI! 🎉
+              </div>
+              <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+                Transforme sua rotina com treinos feitos para você. Aqui você
+                monta seu plano de treino personalizado, acompanha sua evolução
+                com estatísticas detalhadas e conta com uma IA disponível 24h
+                para te guiar em cada exercício.
+              </div>
+              <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+                Tudo pensado para você alcançar seus objetivos de forma
+                inteligente e consistente.
+              </div>
+              <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm text-foreground">
+                Vamos configurar seu perfil?
+              </div>
+            </>
+          ) : (
+            <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+              Olá! Sou sua IA personal. Como posso ajudar com seu treino hoje?
+            </div>
+          )}
+
+          {messages.map((msg) => {
+            const isUser = msg.role === "user";
+            const textContent = msg.parts
+              .filter((part) => part.type === "text")
+              .map((part) => part.text)
+              .join("");
+
+            if (!textContent) return null;
+
+            return (
+              <div
+                key={msg.id}
+                className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                  isUser
+                    ? "self-end rounded-tr-sm bg-primary text-background"
+                    : "self-start rounded-tl-sm bg-muted text-foreground"
+                }`}
+              >
+                {isUser ? (
+                  <span>{textContent}</span>
+                ) : (
+                  <Streamdown>{textContent}</Streamdown>
+                )}
+              </div>
+            );
+          })}
+
+          {isLoading && (
+            <div className="max-w-[60%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-xs text-muted-foreground">
+              Coach AI está digitando...
+            </div>
+          )}
+
+          <div ref={messagesEndRef} />
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-border p-4">
+          {messages.length === 0 && !initialMessage && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              {isOnboarding ? (
+                <Button
+                  type="button"
+                  onClick={() =>
+                    handleQuickReply(
+                      "Começar! Quero configurar meu perfil e montar meu plano de treino."
+                    )
+                  }
+                  className="ml-auto cursor-pointer rounded-xl px-5 font-semibold"
+                >
+                  Começar!
+                </Button>
+              ) : (
+                SUGGESTED_MESSAGES.map((suggestion) => (
+                  <button
+                    key={suggestion}
+                    type="button"
+                    onClick={() => handleQuickReply(suggestion)}
+                    className="shrink-0 cursor-pointer rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
+                  >
+                    {suggestion}
+                  </button>
+                ))
+              )}
+            </div>
+          )}
+
+          <Form {...form}>
+            <form
+              onSubmit={form.handleSubmit(onSubmit)}
+              className="flex items-center gap-2"
+            >
+              <FormField
+                control={form.control}
+                name="message"
+                render={({ field }) => (
+                  <FormItem className="flex-1">
+                    <FormControl>
+                      <Input
+                        placeholder="Digite sua mensagem"
+                        autoComplete="off"
+                        className="h-11 rounded-full border-none bg-muted px-4 text-sm focus-visible:ring-1 focus-visible:ring-primary"
+                        {...field}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
+
+              <Button
+                type="submit"
+                size="icon"
+                disabled={isLoading}
+                className="h-11 w-11 shrink-0 cursor-pointer rounded-full bg-primary text-background shadow-md"
+              >
+                <ArrowUp className="h-5 w-5" />
+              </Button>
+            </form>
+          </Form>
+        </div>
+      </div>
+    </div>
+  );
+};

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import dayjs from "dayjs";
-import { BarChart2, Calendar, Home, Sparkles, User } from "lucide-react";
+import { BarChart2, Calendar, Home, User } from "lucide-react";
 import { getHomeData } from "@/app/_lib/api/fetch-generated";
+import { OpenChatButton } from "./open-chat-button";
 
 interface BottomNavProps {
   activePage?: "home" | "calendar" | "stats" | "profile";
@@ -10,11 +11,11 @@ interface BottomNavProps {
 export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
   const today = dayjs().format("YYYY-MM-DD");
   const response = await getHomeData(today);
-  const todayWorkoutDay =
-    response.status === 200 ? response.data.todayWorkoutDay : null;
+  const activePlanId =
+    response.status === 200 ? response.data.activeWorkoutPlanId : null;
 
-  const calendarHref = todayWorkoutDay
-    ? `/workout-plans/${todayWorkoutDay.workoutPlanId}`
+  const calendarHref = activePlanId
+    ? `/workout-plans/${activePlanId}`
     : "/";
 
   return (
@@ -41,12 +42,7 @@ export const BottomNav = async ({ activePage = "home" }: BottomNavProps) => {
         <Calendar className="h-6 w-6" />
       </Link>
 
-      <button
-        type="button"
-        className="flex h-13 w-13 cursor-pointer items-center justify-center rounded-full bg-primary text-background shadow-lg shadow-primary/30 transition-transform active:scale-95"
-      >
-        <Sparkles className="h-6 w-6" />
-      </button>
+      <OpenChatButton />
 
       <Link
         href="/stats"

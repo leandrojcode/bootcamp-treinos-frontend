@@ -6,6 +6,8 @@ import { authClient } from "@/app/_lib/auth-client";
 import { getStats } from "@/app/_lib/api/fetch-generated";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { ConsistencyHeatmap } from "./_components/consistency-heatmap";
+import { getHomeData } from "@/app/_lib/api/fetch-generated";
+import { getUserTrainData } from "@/app/_lib/api/fetch-generated";
 
 const formatTotalTime = (totalSeconds: number): string => {
   const hours = Math.floor(totalSeconds / 3600);
@@ -23,6 +25,21 @@ const StatsPage = async () => {
   if (!session?.user) {
     redirect("/auth");
   }
+
+  const [homeRes, trainDataRes] = await Promise.all([
+    getHomeData(dayjs().format("YYYY-MM-DD")),
+    getUserTrainData(),
+  ]);
+
+  const hasActivePlan =
+    homeRes.status === 200 && Boolean(homeRes.data.activeWorkoutPlanId);
+  const hasTrainData =
+    trainDataRes.status === 200 && Boolean(trainDataRes.data);
+
+  if (!hasActivePlan || !hasTrainData) {
+    redirect("/onboarding");
+  }
+
 
   const from = dayjs().subtract(2, "month").startOf("month").format("YYYY-MM-DD");
   const to = dayjs().endOf("month").format("YYYY-MM-DD");

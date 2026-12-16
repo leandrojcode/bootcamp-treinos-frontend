@@ -8,6 +8,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { ProfileSignOutButton } from "./_components/profile-sign-out-button";
+import dayjs from "dayjs";
+import { getHomeData } from "@/app/_lib/api/fetch-generated";
 
 const ProfilePage = async () => {
   const { data: session } = await authClient.getSession({
@@ -19,6 +21,21 @@ const ProfilePage = async () => {
   if (!session?.user) {
     redirect("/auth");
   }
+
+  const [homeRes, trainDataRes] = await Promise.all([
+    getHomeData(dayjs().format("YYYY-MM-DD")),
+    getUserTrainData(),
+  ]);
+
+  const hasActivePlan =
+    homeRes.status === 200 && Boolean(homeRes.data.activeWorkoutPlanId);
+  const hasTrainData =
+    trainDataRes.status === 200 && Boolean(trainDataRes.data);
+
+  if (!hasActivePlan || !hasTrainData) {
+    redirect("/onboarding");
+  }
+
 
   const response = await getUserTrainData();
   const trainData = response.status === 200 ? response.data : null;

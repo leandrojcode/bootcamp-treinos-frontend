@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { ConsistencyTracker } from "@/app/_components/consistency-tracker";
 import { WorkoutDayCard } from "@/app/_components/workout-day-card";
+import { getUserTrainData } from "@/app/_lib/api/fetch-generated";
 
 const HomePage = async () => {
   const { data: session } = await authClient.getSession({
@@ -20,6 +21,21 @@ const HomePage = async () => {
   if (!session?.user) {
     redirect("/auth");
   }
+
+  const [homeRes, trainDataRes] = await Promise.all([
+    getHomeData(dayjs().format("YYYY-MM-DD")),
+    getUserTrainData(),
+  ]);
+
+  const hasActivePlan =
+    homeRes.status === 200 && Boolean(homeRes.data.activeWorkoutPlanId);
+  const hasTrainData =
+    trainDataRes.status === 200 && Boolean(trainDataRes.data);
+
+  if (!hasActivePlan || !hasTrainData) {
+    redirect("/onboarding");
+  }
+
 
   const today = dayjs().format("YYYY-MM-DD");
   const response = await getHomeData(today);

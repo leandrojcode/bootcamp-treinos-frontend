@@ -7,7 +7,9 @@ import { Badge } from "@/components/ui/badge";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { WorkoutDayCard } from "@/app/_components/workout-day-card";
 import { RestDayCard } from "./_components/rest-day-card";
-
+import dayjs from "dayjs";
+import { getHomeData } from "@/app/_lib/api/fetch-generated";
+import { getUserTrainData } from "@/app/_lib/api/fetch-generated";
 interface WorkoutPlanPageProps {
   params: Promise<{
     id: string;
@@ -34,6 +36,21 @@ const WorkoutPlanPage = async ({ params }: WorkoutPlanPageProps) => {
   if (!session?.user) {
     redirect("/auth");
   }
+
+  const [homeRes, trainDataRes] = await Promise.all([
+    getHomeData(dayjs().format("YYYY-MM-DD")),
+    getUserTrainData(),
+  ]);
+
+  const hasActivePlan =
+    homeRes.status === 200 && Boolean(homeRes.data.activeWorkoutPlanId);
+  const hasTrainData =
+    trainDataRes.status === 200 && Boolean(trainDataRes.data);
+
+  if (!hasActivePlan || !hasTrainData) {
+    redirect("/onboarding");
+  }
+
 
   const { id } = await params;
   const response = await getWorkoutPlan(id);

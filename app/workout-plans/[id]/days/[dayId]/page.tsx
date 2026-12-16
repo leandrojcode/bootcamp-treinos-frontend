@@ -1,13 +1,18 @@
 import Image from "next/image";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
-import { Calendar, Clock, Dumbbell, HelpCircle, Zap } from "lucide-react";
+import dayjs from "dayjs";
+import { Calendar, Clock, Dumbbell } from "lucide-react";
 import { authClient } from "@/app/_lib/auth-client";
-import { getWorkoutDayDetail } from "@/app/_lib/api/fetch-generated"
+import {
+  getHomeData,
+  getUserTrainData,
+  getWorkoutDayDetail,
+} from "@/app/_lib/api/fetch-generated";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { BottomNav } from "@/app/_components/bottom-nav";
 import { BackButton } from "./_components/back-button";
+import { ExerciseCard } from "./_components/exercise-card";
 import { WorkoutSessionButton } from "./_components/workout-session-button";
 
 interface WorkoutDayPageProps {
@@ -36,6 +41,20 @@ const WorkoutDayPage = async ({ params }: WorkoutDayPageProps) => {
 
   if (!session?.user) {
     redirect("/auth");
+  }
+
+  const [homeRes, trainDataRes] = await Promise.all([
+    getHomeData(dayjs().format("YYYY-MM-DD")),
+    getUserTrainData(),
+  ]);
+
+  const hasActivePlan =
+    homeRes.status === 200 && Boolean(homeRes.data.activeWorkoutPlanId);
+  const hasTrainData =
+    trainDataRes.status === 200 && Boolean(trainDataRes.data);
+
+  if (!hasActivePlan || !hasTrainData) {
+    redirect("/onboarding");
   }
 
   const { id, dayId } = await params;
@@ -116,46 +135,13 @@ const WorkoutDayPage = async ({ params }: WorkoutDayPageProps) => {
 
         <div className="flex flex-col gap-3">
           {sortedExercises.map((exercise) => (
-            <div
+            <ExerciseCard
               key={exercise.id}
-              className="flex items-center justify-between rounded-2xl border border-border bg-card p-4 shadow-xs"
-            >
-              <div className="flex flex-col gap-2">
-                <h3 className="font-heading text-base font-bold tracking-tight">
-                  {exercise.name}
-                </h3>
-                <div className="flex items-center gap-2">
-                  <Badge
-                    variant="secondary"
-                    className="rounded-md bg-muted px-2.5 py-0.5 text-[11px] font-semibold uppercase text-muted-foreground"
-                  >
-                    {exercise.sets} SÉRIES
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="rounded-md bg-muted px-2.5 py-0.5 text-[11px] font-semibold uppercase text-muted-foreground"
-                  >
-                    {exercise.reps} REPS
-                  </Badge>
-                  <Badge
-                    variant="secondary"
-                    className="flex items-center gap-1 rounded-md bg-muted px-2.5 py-0.5 text-[11px] font-semibold uppercase text-muted-foreground"
-                  >
-                    <Zap className="h-3 w-3" />
-                    {exercise.restTimeInSeconds}S
-                  </Badge>
-                </div>
-              </div>
-
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon"
-                className="cursor-pointer rounded-full text-muted-foreground hover:text-foreground"
-              >
-                <HelpCircle className="h-5 w-5" />
-              </Button>
-            </div>
+              name={exercise.name}
+              sets={exercise.sets}
+              reps={exercise.reps}
+              restTimeInSeconds={exercise.restTimeInSeconds}
+            />
           ))}
         </div>
 
