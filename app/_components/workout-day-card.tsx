@@ -13,6 +13,23 @@ interface WorkoutDayCardProps {
   coverImageUrl?: string | null;
 }
 
+const VALID_LOCAL_IMAGES = new Set([
+  "/home-banner.jpg",
+  "/login-bg.jpg",
+  "/plan-banner.jpg",
+  "/profile-goal.jpg",
+  "/workout-push.jpg",
+  "/workout-pull.jpg",
+  "/workout-legs.jpg",
+]);
+
+export const resolveCoverImage = (url?: string | null) => {
+  if (url && (VALID_LOCAL_IMAGES.has(url) || url.startsWith("https://"))) {
+    return url;
+  }
+  return "/home-banner.jpg";
+};
+
 const WEEK_DAY_LABELS: Record<string, string> = {
   MONDAY: "SEGUNDA",
   TUESDAY: "TERÇA",

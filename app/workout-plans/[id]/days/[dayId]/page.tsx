@@ -14,6 +14,7 @@ import { BottomNav } from "@/app/_components/bottom-nav";
 import { BackButton } from "./_components/back-button";
 import { ExerciseCard } from "./_components/exercise-card";
 import { WorkoutSessionButton } from "./_components/workout-session-button";
+import { resolveCoverImage } from "@/app/_components/workout-day-card";
 
 interface WorkoutDayPageProps {
   params: Promise<{
@@ -95,12 +96,13 @@ const WorkoutDayPage = async ({ params }: WorkoutDayPageProps) => {
       <main className="flex flex-1 flex-col gap-5 px-5">
         <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-foreground text-background shadow-md">
           <Image
-            src={workoutDay.coverImageUrl || "/login-bg.jpg"}
+            src={resolveCoverImage(workoutDay.coverImageUrl)}
             alt={workoutDay.name}
             fill
             priority
             className="object-cover object-center opacity-60"
           />
+
           <div className="absolute inset-0 bg-linear-to-t from-foreground/95 via-foreground/40 to-transparent" />
 
           <div className="relative z-10 flex h-full flex-col justify-between p-5">

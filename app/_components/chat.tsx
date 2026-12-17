@@ -8,7 +8,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import z from "zod";
 import { Streamdown } from "streamdown";
-import { ArrowUp, Sparkles, X } from "lucide-react";
+import { ArrowUp, Dumbbell, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -39,10 +39,12 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
     parseAsString
   );
 
-  const initialSentRef = useRef(false);
+  const isExerciseHelp = Boolean(initialMessage);
+  const sentForMessageRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const { messages, sendMessage, status } = useChat({
+  const { messages, sendMessage, setMessages, status } = useChat({
+    id: isExerciseHelp ? "exercise-help-chat" : "main-coach-chat",
     transport: new DefaultChatTransport({
       api: `${process.env.NEXT_PUBLIC_API_URL}/ai`,
       credentials: "include",
@@ -59,19 +61,28 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
   const isLoading = status === "submitted" || status === "streaming";
 
   useEffect(() => {
-    if (chatOpen && initialMessage && !initialSentRef.current) {
-      initialSentRef.current = true;
+    if (
+      chatOpen &&
+      initialMessage &&
+      sentForMessageRef.current !== initialMessage
+    ) {
+      sentForMessageRef.current = initialMessage;
+      setMessages([]);
       sendMessage({ text: initialMessage });
-      setInitialMessage(null);
     }
     if (!chatOpen) {
-      initialSentRef.current = false;
+      sentForMessageRef.current = null;
     }
-  }, [chatOpen, initialMessage, sendMessage, setInitialMessage]);
+  }, [chatOpen, initialMessage, sendMessage, setMessages]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  const handleClose = () => {
+    setChatOpen(false);
+    setInitialMessage(null);
+  };
 
   const onSubmit = (values: ChatFormValues) => {
     if (isLoading) return;
@@ -93,24 +104,22 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
       className={
         isOnboarding
           ? "flex flex-1 flex-col bg-background"
-          : "fixed inset-0 z-50 mx-auto flex max-w-md flex-col justify-end bg-foreground/60 backdrop-blur-xs"
+          : "fixed inset-0 z-50 mx-auto flex h-dvh w-full max-w-md flex-col bg-background shadow-2xl"
       }
     >
-      <div
-        className={
-          isOnboarding
-            ? "flex flex-1 flex-col justify-between bg-background"
-            : "flex h-[82dvh] w-full flex-col justify-between rounded-t-[2rem] bg-background shadow-2xl"
-        }
-      >
+      <div className="flex flex-1 flex-col justify-between overflow-hidden bg-background">
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Sparkles className="h-5 w-5" />
+              {isExerciseHelp ? (
+                <Dumbbell className="h-5 w-5" />
+              ) : (
+                <Sparkles className="h-5 w-5" />
+              )}
             </div>
             <div>
               <h2 className="font-heading text-base font-bold tracking-tight">
-                Coach AI
+                {isExerciseHelp ? "Guia de Execução" : "Coach AI"}
               </h2>
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
@@ -124,7 +133,7 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
               type="button"
               variant="ghost"
               size="icon"
-              onClick={() => setChatOpen(false)}
+              onClick={handleClose}
               className="cursor-pointer rounded-full"
             >
               <X className="h-5 w-5" />
@@ -153,9 +162,11 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
               </div>
             </>
           ) : (
-            <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
-              Olá! Sou sua IA personal. Como posso ajudar com seu treino hoje?
-            </div>
+            !isExerciseHelp && (
+              <div className="max-w-[85%] self-start rounded-2xl rounded-tl-sm bg-muted px-4 py-3 text-sm leading-relaxed text-foreground">
+                Olá! Sou sua IA personal. Como posso ajudar com seu treino hoje?
+              </div>
+            )
           )}
 
           {messages.map((msg) => {
@@ -176,10 +187,61 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                     : "self-start rounded-tl-sm bg-muted text-foreground"
                 }`}
               >
-                {isUser ? (
+                                {isUser ? (
                   <span>{textContent}</span>
                 ) : (
-                  <Streamdown>{textContent}</Streamdown>
+                  <Streamdown
+                  components={{
+                    a: ({ href, children }) => {
+                      const videoMatch = href?.match(
+                        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+                      );
+
+                      if (videoMatch && videoMatch[1]) {
+                        const videoId = videoMatch[1];
+                        return (
+                          <a
+                            href={href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group relative mt-3 block overflow-hidden rounded-xl border border-border bg-foreground shadow-sm"
+                          >
+                            <img
+                              src={`https://ytimg.com{videoId}/hqdefault.jpg`}
+                              alt="Demonstração do exercício"
+                              className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center bg-foreground/20 transition-colors group-hover:bg-foreground/10">
+                              <div className="flex h-11 w-15 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
+                                <svg
+                                  viewBox="0 0 24 24"
+                                  fill="currentColor"
+                                  className="ml-0.5 h-6 w-6"
+                                >
+                                  <path d="M8 5v14l11-7z" />
+                                </svg>
+                              </div>
+                            </div>
+                          </a>
+                        );
+                      }
+
+                      return (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-background shadow-xs transition-opacity hover:opacity-90"
+                        >
+                          {children}
+                        </a>
+                      );
+                    },
+                  }}
+                >
+                  {textContent}
+                </Streamdown>
+
                 )}
               </div>
             );
@@ -195,34 +257,38 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
         </div>
 
         <div className="flex flex-col gap-3 border-t border-border p-4">
-          {messages.length === 0 && !initialMessage && (
-            <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {isOnboarding ? (
-                <Button
-                  type="button"
-                  onClick={() =>
-                    handleQuickReply(
-                      "Começar! Quero configurar meu perfil e montar meu plano de treino."
-                    )
-                  }
-                  className="ml-auto cursor-pointer rounded-xl px-5 font-semibold"
-                >
-                  Começar!
-                </Button>
-              ) : (
-                SUGGESTED_MESSAGES.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => handleQuickReply(suggestion)}
-                    className="shrink-0 cursor-pointer rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20"
-                  >
-                    {suggestion}
-                  </button>
-                ))
-              )}
+          {isOnboarding && messages.length === 0 && !initialMessage && (
+            <div className="flex items-center justify-end pb-1">
+              <Button
+                type="button"
+                onClick={() =>
+                  handleQuickReply(
+                    "Começar! Quero configurar meu perfil e montar meu plano de treino."
+                  )
+                }
+                className="cursor-pointer rounded-xl px-5 font-semibold text-background"
+              >
+                Começar!
+              </Button>
             </div>
           )}
+
+          {!isOnboarding && !isExerciseHelp && (
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
+              {SUGGESTED_MESSAGES.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  disabled={isLoading}
+                  onClick={() => handleQuickReply(suggestion)}
+                  className="shrink-0 cursor-pointer rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20 disabled:opacity-50"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          )}
+
 
           <Form {...form}>
             <form

@@ -72,9 +72,10 @@ export const WorkoutSessionButton = ({
       type="button"
       disabled={isPending}
       onClick={handleStartWorkout}
-      className="h-12 w-full cursor-pointer rounded-full font-semibold shadow-md"
+      className="h-12 w-full cursor-pointer rounded-full font-semibold text-background shadow-md"
     >
       {isPending ? "Iniciando..." : "Iniciar treino"}
     </Button>
   );
-};
+}
+
