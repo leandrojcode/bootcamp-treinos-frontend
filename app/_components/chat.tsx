@@ -191,14 +191,17 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                   <span>{textContent}</span>
                 ) : (
                   <Streamdown
+                  rehypePlugins={[]}
                   components={{
                     a: ({ href, children }) => {
                       const videoMatch = href?.match(
-                        /(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+                        /(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
                       );
 
                       if (videoMatch && videoMatch[1]) {
                         const videoId = videoMatch[1];
+                        const thumbUrl = `https://ytimg.com{videoId}/hqdefault.jpg`;
+
                         return (
                           <a
                             href={href}
@@ -207,12 +210,12 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                             className="group relative mt-3 block overflow-hidden rounded-xl border border-border bg-foreground shadow-sm"
                           >
                             <img
-                              src={`https://ytimg.com{videoId}/hqdefault.jpg`}
+                              src={thumbUrl}
                               alt="Demonstração do exercício"
                               className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
                             />
-                            <div className="absolute inset-0 flex items-center justify-center bg-foreground/20 transition-colors group-hover:bg-foreground/10">
-                              <div className="flex h-11 w-15 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
+                            <span className="absolute inset-0 flex items-center justify-center bg-foreground/20 transition-colors group-hover:bg-foreground/10">
+                              <span className="flex h-11 w-15 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
                                 <svg
                                   viewBox="0 0 24 24"
                                   fill="currentColor"
@@ -220,8 +223,8 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                                 >
                                   <path d="M8 5v14l11-7z" />
                                 </svg>
-                              </div>
-                            </div>
+                              </span>
+                            </span>
                           </a>
                         );
                       }

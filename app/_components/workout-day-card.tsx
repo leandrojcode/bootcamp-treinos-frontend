@@ -23,10 +23,46 @@ const VALID_LOCAL_IMAGES = new Set([
   "/workout-legs.jpg",
 ]);
 
-export const resolveCoverImage = (url?: string | null) => {
-  if (url && (VALID_LOCAL_IMAGES.has(url) || url.startsWith("https://"))) {
+export const resolveCoverImage = (url?: string | null, workoutName?: string) => {
+  const normalized = (workoutName || "").toLowerCase();
+
+  if (
+    normalized.includes("full body b") ||
+    normalized.includes("potência") ||
+    normalized.includes("perna") ||
+    normalized.includes("leg") ||
+    normalized.includes("lower") ||
+    normalized.includes("inferior")
+  ) {
+    return "/workout-legs.jpg";
+  }
+
+  if (
+    normalized.includes("full body c") ||
+    normalized.includes("resistência") ||
+    normalized.includes("costa") ||
+    normalized.includes("pull") ||
+    normalized.includes("puxar") ||
+    normalized.includes("bíceps")
+  ) {
+    return "/workout-pull.jpg";
+  }
+
+  if (
+    normalized.includes("full body") ||
+    normalized.includes("peito") ||
+    normalized.includes("push") ||
+    normalized.includes("empurrar") ||
+    normalized.includes("ombro") ||
+    normalized.includes("upper")
+  ) {
+    return "/workout-push.jpg";
+  }
+
+  if (url && VALID_LOCAL_IMAGES.has(url)) {
     return url;
   }
+
   return "/home-banner.jpg";
 };
 
@@ -55,12 +91,14 @@ export const WorkoutDayCard = ({
   return (
     <Link href={`/workout-plans/${workoutPlanId}/days/${id}`} className="block">
       <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-foreground text-background shadow-md transition-transform active:scale-[0.99]">
-        <Image
-          src={coverImageUrl || "/login-bg.jpg"}
+      <Image
+          src={resolveCoverImage(coverImageUrl, name)}
           alt={name}
           fill
+          sizes="100vw"
           className="object-cover object-center opacity-60"
         />
+
         <div className="absolute inset-0 bg-linear-to-t from-foreground/95 via-foreground/40 to-transparent" />
 
         <div className="relative z-10 flex h-full flex-col justify-between p-5">

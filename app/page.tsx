@@ -111,7 +111,7 @@ const HomePage = async () => {
             </button>
           </div>
 
-          {homeData?.todayWorkoutDay ? (
+          {homeData?.todayWorkoutDay && !homeData.todayWorkoutDay.isRest ? (
             <WorkoutDayCard
               id={homeData.todayWorkoutDay.id}
               workoutPlanId={homeData.todayWorkoutDay.workoutPlanId}
