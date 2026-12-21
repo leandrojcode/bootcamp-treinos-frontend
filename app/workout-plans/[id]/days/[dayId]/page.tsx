@@ -95,13 +95,14 @@ const WorkoutDayPage = async ({ params }: WorkoutDayPageProps) => {
 
       <main className="flex flex-1 flex-col gap-5 px-5">
         <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-foreground text-background shadow-md">
-          <Image
-            src={resolveCoverImage(workoutDay.coverImageUrl)}
-            alt={workoutDay.name}
-            fill
-            priority
-            className="object-cover object-center opacity-60"
-          />
+        <Image
+  src={resolveCoverImage(workoutDay.coverImageUrl, workoutDay.name)}
+  alt={workoutDay.name}
+  fill
+  priority
+  sizes="100vw"
+  className="object-cover object-center opacity-60"
+/>
 
           <div className="absolute inset-0 bg-linear-to-t from-foreground/95 via-foreground/40 to-transparent" />
 

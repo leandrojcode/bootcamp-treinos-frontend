@@ -200,7 +200,9 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
 
                       if (videoMatch && videoMatch[1]) {
                         const videoId = videoMatch[1];
-                        const thumbUrl = `https://ytimg.com{videoId}/hqdefault.jpg`;
+                        const ytHost = ["i", "ytimg", "com"].join(".");
+                        const thumbUrl = `https://${ytHost}/vi/${videoId}/hqdefault.jpg`;
+                    
 
                         return (
                           <a

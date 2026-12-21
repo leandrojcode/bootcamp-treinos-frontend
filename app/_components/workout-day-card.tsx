@@ -21,10 +21,31 @@ const VALID_LOCAL_IMAGES = new Set([
   "/workout-push.jpg",
   "/workout-pull.jpg",
   "/workout-legs.jpg",
+  "/workout-upper.jpg",
+  "/workout-core.jpg",
 ]);
 
 export const resolveCoverImage = (url?: string | null, workoutName?: string) => {
   const normalized = (workoutName || "").toLowerCase();
+
+  if (
+    normalized.includes("core") ||
+    normalized.includes("abdômen") ||
+    normalized.includes("abdomen") ||
+    normalized.includes("full body c") ||
+    normalized.includes("resistência")
+  ) {
+    return "/workout-core.jpg";
+  }
+
+  if (
+    normalized.includes("upper") ||
+    normalized.includes("ombro") ||
+    normalized.includes("braço") ||
+    normalized.includes("superior")
+  ) {
+    return "/workout-upper.jpg";
+  }
 
   if (
     normalized.includes("full body b") ||
@@ -38,8 +59,6 @@ export const resolveCoverImage = (url?: string | null, workoutName?: string) => 
   }
 
   if (
-    normalized.includes("full body c") ||
-    normalized.includes("resistência") ||
     normalized.includes("costa") ||
     normalized.includes("pull") ||
     normalized.includes("puxar") ||
@@ -52,9 +71,7 @@ export const resolveCoverImage = (url?: string | null, workoutName?: string) => 
     normalized.includes("full body") ||
     normalized.includes("peito") ||
     normalized.includes("push") ||
-    normalized.includes("empurrar") ||
-    normalized.includes("ombro") ||
-    normalized.includes("upper")
+    normalized.includes("empurrar")
   ) {
     return "/workout-push.jpg";
   }
