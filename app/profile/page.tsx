@@ -10,6 +10,7 @@ import { BottomNav } from "@/app/_components/bottom-nav";
 import { ProfileSignOutButton } from "./_components/profile-sign-out-button";
 import dayjs from "dayjs";
 import { getHomeData } from "@/app/_lib/api/fetch-generated";
+import { ThemeToggle } from "@/app/_components/theme-toggle";
 
 const ProfilePage = async () => {
   const { data: session } = await authClient.getSession({
@@ -60,10 +61,11 @@ const ProfilePage = async () => {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-background pb-28 shadow-2xl">
-      <header className="px-5 pt-6 pb-4">
+            <header className="flex items-center justify-between px-5 pt-6 pb-4">
         <span className="font-heading text-2xl font-black italic tracking-tight uppercase">
           TRAIN<span className="text-primary">.AI</span>
         </span>
+        <ThemeToggle />
       </header>
 
       <main className="flex flex-1 flex-col gap-5 px-5">
@@ -86,19 +88,20 @@ const ProfilePage = async () => {
           </div>
         </section>
 
-        <section className="relative flex h-28 w-full flex-col justify-between overflow-hidden rounded-2xl bg-foreground p-4 text-background shadow-md">
-        <Image
-  src="/profile-goal.jpg"
-  alt="Objetivo de treino"
-  fill
-  className="object-cover object-right opacity-55"
-/>
-          <div className="absolute inset-0 bg-linear-to-r from-foreground via-foreground/85 to-transparent" />
+        <section className="relative flex h-28 w-full flex-col justify-between overflow-hidden rounded-2xl bg-zinc-950 p-4 text-white shadow-md">
+          <Image
+            src="/profile-goal.jpg"
+            alt="Objetivo de treino"
+            fill
+            sizes="100vw"
+            className="object-cover object-right opacity-55"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-zinc-950 via-zinc-950/85 to-transparent" />
 
           <div className="relative z-10">
             <Badge
               variant="secondary"
-              className="gap-1.5 rounded-full bg-background/15 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-background backdrop-blur-md hover:bg-background/20"
+              className="gap-1.5 rounded-full bg-white/15 px-3 py-0.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md hover:bg-white/20"
             >
               <Target className="h-3 w-3" />
               OBJETIVO

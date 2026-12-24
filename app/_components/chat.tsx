@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { useQueryState, parseAsBoolean, parseAsString } from "nuqs";
@@ -12,6 +12,7 @@ import { ArrowUp, Dumbbell, Sparkles, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+
 
 const chatFormSchema = z.object({
   message: z.string().min(1),
@@ -42,6 +43,7 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
   const isExerciseHelp = Boolean(initialMessage);
   const sentForMessageRef = useRef<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
 
   const { messages, sendMessage, setMessages, status } = useChat({
     id: isExerciseHelp ? "exercise-help-chat" : "main-coach-chat",
@@ -187,66 +189,63 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                     : "self-start rounded-tl-sm bg-muted text-foreground"
                 }`}
               >
-                                {isUser ? (
+                                                {isUser ? (
                   <span>{textContent}</span>
                 ) : (
                   <Streamdown
-                  rehypePlugins={[]}
-                  components={{
-                    a: ({ href, children }) => {
-                      const videoMatch = href?.match(
-                        /(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
-                      );
+                    rehypePlugins={[]}
+                    components={{
+                      a: ({ href, children }) => {
+                        const videoMatch = href?.match(
+                          /(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+                        );
 
-                      if (videoMatch && videoMatch[1]) {
-                        const videoId = videoMatch[1];
-                        const ytHost = ["i", "ytimg", "com"].join(".");
-                        const thumbUrl = `https://${ytHost}/vi/${videoId}/hqdefault.jpg`;
-                    
+                        if (videoMatch && videoMatch[1]) {
+                          const videoId = videoMatch[1];
+                          const ytHost = ["i", "ytimg", "com"].join(".");
+                          const thumbUrl = `https://${ytHost}/vi/${videoId}/hqdefault.jpg`;
+
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => setActiveVideoId(videoId)}
+                              className="group relative mt-3 block w-full cursor-pointer overflow-hidden rounded-xl border border-border bg-foreground text-left shadow-sm"
+                            >
+                              <img
+                                src={thumbUrl}
+                                alt="Demonstração do exercício"
+                                className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                              />
+                              <span className="absolute inset-0 flex items-center justify-center bg-foreground/20 transition-colors group-hover:bg-foreground/10">
+                                <span className="flex h-11 w-15 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
+                                  <svg
+                                    viewBox="0 0 24 24"
+                                    fill="currentColor"
+                                    className="ml-0.5 h-6 w-6"
+                                  >
+                                    <path d="M8 5v14l11-7z" />
+                                  </svg>
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        }
 
                         return (
                           <a
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group relative mt-3 block overflow-hidden rounded-xl border border-border bg-foreground shadow-sm"
+                            className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-background shadow-xs transition-opacity hover:opacity-90"
                           >
-                            <img
-                              src={thumbUrl}
-                              alt="Demonstração do exercício"
-                              className="aspect-video w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                            />
-                            <span className="absolute inset-0 flex items-center justify-center bg-foreground/20 transition-colors group-hover:bg-foreground/10">
-                              <span className="flex h-11 w-15 items-center justify-center rounded-xl bg-red-600 text-white shadow-lg">
-                                <svg
-                                  viewBox="0 0 24 24"
-                                  fill="currentColor"
-                                  className="ml-0.5 h-6 w-6"
-                                >
-                                  <path d="M8 5v14l11-7z" />
-                                </svg>
-                              </span>
-                            </span>
+                            {children}
                           </a>
                         );
-                      }
-
-                      return (
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-background shadow-xs transition-opacity hover:opacity-90"
-                        >
-                          {children}
-                        </a>
-                      );
-                    },
-                  }}
-                >
-                  {textContent}
-                </Streamdown>
-
+                      },
+                    }}
+                  >
+                    {textContent}
+                  </Streamdown>
                 )}
               </div>
             );
@@ -294,6 +293,24 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
             </div>
           )}
 
+          {isExerciseHelp && messages.length > 0 && (
+            <div className="flex items-center gap-2 pb-1">
+              <button
+                type="button"
+                disabled={isLoading}
+                onClick={() =>
+                  handleQuickReply(
+                    "Esse vídeo não mostrou bem o exercício. Busque outro vídeo tutorial curto e específico."
+                  )
+                }
+                className="cursor-pointer rounded-full bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/20 disabled:opacity-50"
+              >
+                Buscar outro vídeo
+              </button>
+            </div>
+          )}
+
+
 
           <Form {...form}>
             <form
@@ -326,9 +343,53 @@ export const Chat = ({ isOnboarding = false }: ChatProps) => {
                 <ArrowUp className="h-5 w-5" />
               </Button>
             </form>
-          </Form>
+            </Form>
         </div>
       </div>
+
+      {activeVideoId && (
+        <div
+          onClick={() => setActiveVideoId(null)}
+          className="fixed inset-0 z-60 mx-auto flex max-w-md items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="flex w-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-border px-4 py-3">
+              <span className="font-heading text-sm font-bold">
+                Demonstração do exercício
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                onClick={() => setActiveVideoId(null)}
+                className="h-8 w-8 cursor-pointer rounded-full"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <iframe
+              src={`https://${["www", "youtube", "com"].join(".")}/embed/${activeVideoId}?autoplay=1&rel=0`}
+              title="Demonstração do exercício"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              className="aspect-video w-full border-0 bg-black"
+            />
+
+            <a
+              href={`https://${["www", "youtube", "com"].join(".")}/watch?v=${activeVideoId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="py-2.5 text-center text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Não carregou? Abrir no YouTube
+            </a>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

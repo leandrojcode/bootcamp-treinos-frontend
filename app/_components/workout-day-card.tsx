@@ -107,22 +107,21 @@ export const WorkoutDayCard = ({
 
   return (
     <Link href={`/workout-plans/${workoutPlanId}/days/${id}`} className="block">
-      <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-foreground text-background shadow-md transition-transform active:scale-[0.99]">
-      <Image
+      <div className="relative h-52 w-full overflow-hidden rounded-2xl bg-zinc-950 text-white shadow-md">
+        <Image
           src={resolveCoverImage(coverImageUrl, name)}
           alt={name}
           fill
           sizes="100vw"
           className="object-cover object-center opacity-60"
         />
-
-        <div className="absolute inset-0 bg-linear-to-t from-foreground/95 via-foreground/40 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-zinc-950/95 via-zinc-950/40 to-transparent" />
 
         <div className="relative z-10 flex h-full flex-col justify-between p-5">
           <div>
             <Badge
               variant="secondary"
-              className="gap-1.5 rounded-full bg-background/15 px-3 py-1 text-xs font-semibold tracking-wider text-background backdrop-blur-md hover:bg-background/20"
+              className="gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold tracking-wider text-white backdrop-blur-md hover:bg-white/20"
             >
               <Calendar className="h-3.5 w-3.5" />
               {weekDayLabel}
@@ -133,7 +132,7 @@ export const WorkoutDayCard = ({
             <h3 className="font-heading text-2xl font-bold tracking-tight">
               {name}
             </h3>
-            <div className="mt-1.5 flex items-center gap-4 text-xs text-background/80">
+            <div className="mt-1.5 flex items-center gap-4 text-xs text-white/80">
               <span className="flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5" />
                 {durationInMinutes}min
@@ -149,4 +148,5 @@ export const WorkoutDayCard = ({
       </div>
     </Link>
   );
-};
+}
+

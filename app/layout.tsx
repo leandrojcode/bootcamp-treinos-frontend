@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Chat } from "@/app/_components/chat";
+import { ThemeProvider } from "@/app/_components/theme-provider";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -31,10 +32,12 @@ export default function RootLayout({
       className={`${jakarta.variable} ${outfit.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <NuqsAdapter>
-          {children}
-          <Chat />
-        </NuqsAdapter>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+      <NuqsAdapter>
+      {children}
+      <Chat />
+      </NuqsAdapter>
+      </ThemeProvider>
       </body>
     </html>
   );
