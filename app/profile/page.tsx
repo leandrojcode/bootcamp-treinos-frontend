@@ -11,6 +11,7 @@ import { ProfileSignOutButton } from "./_components/profile-sign-out-button";
 import dayjs from "dayjs";
 import { getHomeData } from "@/app/_lib/api/fetch-generated";
 import { ThemeToggle } from "@/app/_components/theme-toggle";
+import { BiometricStatsGrid } from "@/app/profile/_components/biometric-stats-grid";
 
 const ProfilePage = async () => {
   const { data: session } = await authClient.getSession({
@@ -39,7 +40,7 @@ const ProfilePage = async () => {
 
 
   const response = await getUserTrainData();
-  const trainData = response.status === 200 ? response.data : null;
+  const trainData = trainDataRes.status === 200 ? trainDataRes.data : null;
 
   const weightInKg = trainData?.weightInGrams
     ? (trainData.weightInGrams / 1000).toFixed(1)
@@ -113,56 +114,13 @@ const ProfilePage = async () => {
           </p>
         </section>
 
-        <section className="grid grid-cols-2 gap-3">
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/60 p-5 text-center">
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Weight className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-2xl font-bold tracking-tight">
-              {weightInKg}
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium uppercase text-muted-foreground">
-              KG
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/60 p-5 text-center">
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <Ruler className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-2xl font-bold tracking-tight">
-              {heightInCm}
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium uppercase text-muted-foreground">
-              CM
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/60 p-5 text-center">
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <BicepsFlexed className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-2xl font-bold tracking-tight">
-              {bodyFat}
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium uppercase text-muted-foreground">
-              GC
-            </span>
-          </div>
-
-          <div className="flex flex-col items-center justify-center rounded-2xl bg-muted/60 p-5 text-center">
-            <div className="mb-2 flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-              <User className="h-4 w-4" />
-            </div>
-            <span className="font-heading text-2xl font-bold tracking-tight">
-              {age}
-            </span>
-            <span className="mt-0.5 text-[11px] font-medium uppercase text-muted-foreground">
-              ANOS
-            </span>
-          </div>
-        </section>
-
+        <BiometricStatsGrid
+          weightInGrams={trainData?.weightInGrams ?? null}
+          heightInCentimeters={trainData?.heightInCentimeters ?? null}
+          bodyFatPercentage={trainData?.bodyFatPercentage ?? null}
+          age={trainData?.age ?? null}
+        />
+        
         <ProfileSignOutButton />
       </main>
 

@@ -27,7 +27,7 @@ export const GoogleSignInButton = () => {
       size="lg"
       disabled={isLoading}
       onClick={handleSignIn}
-      className="h-12 w-full max-w-xs cursor-pointer rounded-full bg-background font-semibold text-foreground shadow-md transition-all hover:bg-background/90"
+      className="h-12 w-full cursor-pointer gap-2.5 rounded-full bg-white! font-semibold text-zinc-950! shadow-md hover:bg-zinc-100!"
     >
       <svg className="mr-2 h-5 w-5" viewBox="0 0 24 24">
         <path
