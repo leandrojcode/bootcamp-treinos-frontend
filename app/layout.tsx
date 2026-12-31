@@ -4,6 +4,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { Chat } from "@/app/_components/chat";
 import { ThemeProvider } from "@/app/_components/theme-provider";
 import "./globals.css";
+import { Suspense } from "react"
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -33,10 +34,12 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col font-sans">
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+      <Suspense fallback={null}>
       <NuqsAdapter>
       {children}
       <Chat />
       </NuqsAdapter>
+      </Suspense>
       </ThemeProvider>
       </body>
     </html>
